@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Coherence Simulator - Understanding Ethical Capacity</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -409,26 +410,6 @@
         .node.isc { background: var(--isc-color); }
         .node.tnc { background: var(--tnc-color); }
 
-        .connection {
-            position: absolute;
-            height: 3px;
-            background: #CED4DA;
-            transform-origin: left center;
-            transition: all 0.3s ease;
-            z-index: -1;
-        }
-
-        .connection.active {
-            background: #DC3545;
-            height: 5px;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
         .cascade-controls {
             text-align: center;
             margin: 30px 0;
@@ -436,6 +417,194 @@
 
         .cascade-controls button {
             margin: 0 10px;
+        }
+
+        /* PHASE 4: SAGE Practice Styles */
+        .sage-step {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 25px 0;
+        }
+
+        .sage-step h3 {
+            color: var(--bg-dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--kic-color);
+        }
+
+        .sage-step.see h3 { border-bottom-color: var(--brc-color); }
+        .sage-step.analyze h3 { border-bottom-color: var(--kic-color); }
+        .sage-step.generate h3 { border-bottom-color: var(--cic-color); }
+        .sage-step.engage h3 { border-bottom-color: var(--isc-color); }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px;
+            margin: 10px 0;
+            background: #F8F9FA;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #CED4DA;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--kic-color);
+        }
+
+        .feedback-box {
+            background: #E7F3FF;
+            border-left: 4px solid var(--kic-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .feedback-box.visible {
+            display: block;
+        }
+
+        .decision-options {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .decision-option {
+            padding: 20px;
+            background: white;
+            border: 2px solid #CED4DA;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .decision-option:hover {
+            border-color: var(--kic-color);
+            transform: translateX(5px);
+        }
+
+        .decision-option.selected {
+            border-color: var(--kic-color);
+            background: #E7F3FF;
+        }
+
+        /* PHASE 5: Assessment Styles */
+        .assessment-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 25px 0;
+        }
+
+        .question-group {
+            margin: 30px 0;
+            padding: 25px;
+            background: #F8F9FA;
+            border-radius: 10px;
+        }
+
+        .question-group h4 {
+            margin-bottom: 20px;
+            color: var(--bg-dark);
+        }
+
+        .question {
+            margin: 25px 0;
+        }
+
+        .question label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .question input[type="range"] {
+            margin: 15px 0;
+        }
+
+        .question-scale {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #6C757D;
+            margin-top: 5px;
+        }
+
+        .results-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+
+        .chart-container {
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .dimension-score {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #F8F9FA;
+            border-radius: 8px;
+        }
+
+        .dimension-score .score {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .report-section {
+            background: #F8F9FA;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .report-section h4 {
+            color: var(--bg-dark);
+            margin-bottom: 15px;
+        }
+
+        .recommendation {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-left: 4px solid var(--kic-color);
+            border-radius: 5px;
         }
 
         button {
@@ -468,6 +637,10 @@
 
         button.secondary {
             background: #6C757D;
+        }
+
+        button.success {
+            background: #28A745;
         }
 
         .nav-buttons {
@@ -814,7 +987,6 @@
 
             <div class="cascade-container">
                 <div class="network-viz" id="networkViz" role="region" aria-label="Interactive network showing how coherence dimensions connect and influence each other">
-                    <!-- Nodes -->
                     <div class="node brc healthy" id="node-brc" tabindex="0" role="button" 
                          style="top: 50%; left: 50%; transform: translate(-50%, -50%);"
                          onclick="breakNode('brc')" onkeypress="handleNodeKeypress(event, 'brc')"
@@ -849,10 +1021,6 @@
                          aria-label="TNC: Temporal-Narrative Coherence. Currently healthy. Click to simulate breakdown.">
                         <span>TNC<br>Temporal</span>
                     </div>
-
-                    <!-- Connection lines (will be drawn by JavaScript) -->
-                    <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;" id="connectionsSvg">
-                    </svg>
                 </div>
 
                 <div id="cascadeNarrative" style="margin: 30px 0; padding: 25px; background: #F8F9FA; border-radius: 10px; min-height: 120px;">
@@ -875,7 +1043,424 @@
 
             <div class="nav-buttons">
                 <button onclick="goToPhase(2)">← Previous</button>
-                <button onclick="completePhasesOneToThree()">Continue to Assessment →</button>
+                <button onclick="goToPhase(4)">Continue to SAGE Practice →</button>
+            </div>
+        </section>
+
+        <!-- PHASE 4: SAGE PRACTICE -->
+        <section id="phase4" class="phase">
+            <div class="intro-text">
+                <h2>SAGE Practice: Your Analytical Framework</h2>
+                <p>Now that you understand the five dimensions, let's learn a systematic method for analyzing any ethical situation: the <strong>SAGE model</strong>.</p>
+                <p>SAGE = <strong>S</strong>ee, <strong>A</strong>nalyze, <strong>G</strong>enerate, <strong>E</strong>ngage</p>
+                <p>You'll use this framework throughout the entire course. Let's practice with a real scenario.</p>
+            </div>
+
+            <div class="scenario-box">
+                <h3>Practice Scenario</h3>
+                <div class="scenario-text">
+                    Your friend tells you they're planning to drive home from a party tonight even though they'll have been drinking. They say, "I've done it before without any problems. I can't afford an Uber, and I'll be careful." You know they've driven drunk before without incident. They add, "Don't worry about me—I've got this." What do you do?
+                </div>
+            </div>
+
+            <!-- SEE STEP -->
+            <div class="sage-step see">
+                <h3>Step 1: SEE - Observe the Situation Carefully</h3>
+                <p>Before you can act ethically, you need to understand what's actually happening. Let's identify the key elements.</p>
+                
+                <p style="margin: 20px 0;"><strong>Who is involved in this situation?</strong> Check all that apply:</p>
+                <ul class="checklist">
+                    <li><input type="checkbox" id="see1"> <label for="see1">Your friend (the potential drunk driver)</label></li>
+                    <li><input type="checkbox" id="see2"> <label for="see2">You (the person they told)</label></li>
+                    <li><input type="checkbox" id="see3"> <label for="see3">Other drivers on the road tonight</label></li>
+                    <li><input type="checkbox" id="see4"> <label for="see4">Pedestrians who might be out</label></li>
+                    <li><input type="checkbox" id="see5"> <label for="see5">Your friend's family</label></li>
+                    <li><input type="checkbox" id="see6"> <label for="see6">Mutual friends at the party</label></li>
+                </ul>
+
+                <button onclick="checkSeeStep()" style="margin-top: 20px;">Check My Observations</button>
+
+                <div id="seeFeedback" class="feedback-box">
+                    <p><strong>Good observation!</strong> You identified the key stakeholders. Many people miss the less visible ones:</p>
+                    <ul>
+                        <li><strong>Other drivers:</strong> They can't consent to the risk your friend is creating</li>
+                        <li><strong>Your friend's family:</strong> They'd be devastated if something happened</li>
+                        <li><strong>You:</strong> You now carry knowledge and some responsibility</li>
+                    </ul>
+                    <p>Notice how the situation involves many more people than just your friend. This is typical—ethical decisions have ripple effects.</p>
+                </div>
+            </div>
+
+            <!-- ANALYZE STEP -->
+            <div class="sage-step analyze">
+                <h3>Step 2: ANALYZE - Break Down What's Happening</h3>
+                <p>Now use the coherence framework to understand the situation more deeply.</p>
+
+                <p style="margin: 20px 0;"><strong>Which coherence dimensions are threatened for your friend?</strong></p>
+                
+                <textarea id="analyzeInput" placeholder="Think about: What dimensions are breaking down? Why might your friend be making this decision? What conditions are affecting their judgment?
+
+Consider:
+- BRC: Is alcohol affecting their judgment? Stress about money?
+- KIC: Identity as 'someone who can handle it'?
+- CIC: Ability to imagine consequences clearly?
+- ISC: Social pressure from peers?
+- TNC: Can they project into the future where this goes wrong?"></textarea>
+
+                <button onclick="showAnalyzeFeedback()" style="margin-top: 20px;">See Expert Analysis</button>
+
+                <div id="analyzeFeedback" class="feedback-box">
+                    <p><strong>Expert Analysis:</strong></p>
+                    <ul>
+                        <li><strong>BRC:</strong> Alcohol is literally impairing prefrontal cortex function. Their brain's ability to assess risk is chemically degraded.</li>
+                        <li><strong>CIC:</strong> "I've done it before without problems" is selective attention to confirming evidence, ignoring near-misses or luck.</li>
+                        <li><strong>TNC:</strong> Planning horizon has collapsed. The potential future where they crash feels abstract and distant compared to the immediate need to get home.</li>
+                        <li><strong>ISC:</strong> Social norms around drinking and driving vary. They might be in a peer group that normalizes this.</li>
+                        <li><strong>KIC:</strong> Identity as "someone who can hold their liquor" or "doesn't need help" prevents them from making a different choice.</li>
+                    </ul>
+                    <p><strong>Key insight:</strong> This isn't just about "making a bad choice." Multiple coherence dimensions have failed, making ethical reasoning nearly impossible for them in this moment.</p>
+                </div>
+            </div>
+
+            <!-- GENERATE STEP -->
+            <div class="sage-step generate">
+                <h3>Step 3: GENERATE - Create Possible Responses</h3>
+                <p>Based on your analysis, what could you do? Don't filter yet—list every option you can think of.</p>
+
+                <p style="margin: 20px 0;"><strong>What are your options?</strong> (Select the ones you would seriously consider)</p>
+                
+                <ul class="checklist">
+                    <li><input type="checkbox" id="gen1"> <label for="gen1">Take their keys (with or without permission)</label></li>
+                    <li><input type="checkbox" id="gen2"> <label for="gen2">Call them an Uber/Lyft yourself and pay for it</label></li>
+                    <li><input type="checkbox" id="gen3"> <label for="gen3">Alert other friends to intervene as a group</label></li>
+                    <li><input type="checkbox" id="gen4"> <label for="gen4">Offer to drive them home yourself</label></li>
+                    <li><input type="checkbox" id="gen5"> <label for="gen5">Call their family/parents to pick them up</label></li>
+                    <li><input type="checkbox" id="gen6"> <label for="gen6">Call the police with their license plate info</label></li>
+                    <li><input type="checkbox" id="gen7"> <label for="gen7">Do nothing—they're an adult, it's their choice</label></li>
+                    <li><input type="checkbox" id="gen8"> <label for="gen8">Have them stay at your place/the party location overnight</label></li>
+                </ul>
+
+                <button onclick="showGenerateFeedback()" style="margin-top: 20px;">Evaluate Options</button>
+
+                <div id="generateFeedback" class="feedback-box">
+                    <p><strong>Option Evaluation:</strong></p>
+                    <p><strong>Most effective (addresses root cause):</strong></p>
+                    <ul>
+                        <li>Taking their keys + providing alternative (Uber, ride home, stay overnight)</li>
+                        <li>Group intervention (harder for them to resist multiple friends)</li>
+                    </ul>
+                    <p><strong>Partial solutions:</strong></p>
+                    <ul>
+                        <li>Calling family (might work, but could damage relationship)</li>
+                        <li>Calling police (prevents immediate harm, but severe consequences for friend)</li>
+                    </ul>
+                    <p><strong>Inadequate:</strong></p>
+                    <ul>
+                        <li>Doing nothing (you now carry moral responsibility for what you could have prevented)</li>
+                        <li>Just talking to them (their coherence is too degraded to process rational argument)</li>
+                    </ul>
+                    <p><strong>Key insight:</strong> The most ethical response addresses BOTH immediate harm prevention AND provides an alternative that restores coherence.</p>
+                </div>
+            </div>
+
+            <!-- ENGAGE STEP -->
+            <div class="sage-step engage">
+                <h3>Step 4: ENGAGE - Choose and Act</h3>
+                <p>Now you need to make a decision. What will you actually do?</p>
+
+                <div class="decision-options">
+                    <div class="decision-option" onclick="selectDecision(this, 'keys')">
+                        <strong>Option A: Take Keys + Provide Ride</strong>
+                        <p>Take their keys, call an Uber for them (even if you have to pay), or drive them yourself. Make alternative transportation happen.</p>
+                    </div>
+
+                    <div class="decision-option" onclick="selectDecision(this, 'group')">
+                        <strong>Option B: Group Intervention</strong>
+                        <p>Rally other friends at the party to intervene together. Social pressure from multiple people is harder to resist.</p>
+                    </div>
+
+                    <div class="decision-option" onclick="selectDecision(this, 'police')">
+                        <strong>Option C: Call Police</strong>
+                        <p>If they insist on driving, call police with their license plate. Severe consequences for friend, but prevents potential tragedy.</p>
+                    </div>
+
+                    <div class="decision-option" onclick="selectDecision(this, 'nothing')">
+                        <strong>Option D: Do Nothing</strong>
+                        <p>They're an adult. You've expressed concern. It's their choice to make, and you respect their autonomy.</p>
+                    </div>
+                </div>
+
+                <button id="engageSubmit" onclick="showEngageConsequences()" style="margin-top: 20px; display: none;">See Consequences of Your Choice</button>
+
+                <div id="engageFeedback" class="feedback-box">
+                    <!-- Consequences will be inserted here based on choice -->
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>SAGE Complete!</strong>
+                You've practiced systematic ethical analysis. Notice how SAGE forces you to:
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>Observe carefully before judging (See)</li>
+                    <li>Understand root causes, not just symptoms (Analyze)</li>
+                    <li>Consider multiple options, not just the obvious (Generate)</li>
+                    <li>Actually choose and think through consequences (Engage)</li>
+                </ul>
+                You'll use SAGE throughout this course on case studies, philosophical thought experiments, and your own ethical challenges.
+            </div>
+
+            <div class="nav-buttons">
+                <button onclick="goToPhase(3)">← Previous</button>
+                <button onclick="goToPhase(5)">Continue to Your Assessment →</button>
+            </div>
+        </section>
+
+        <!-- PHASE 5: ASSESSMENT -->
+        <section id="phase5" class="phase">
+            <div class="intro-text">
+                <h2>Your Coherence Baseline Assessment</h2>
+                <p>You've learned the framework and practiced SAGE analysis. Now let's assess YOUR current coherence capacity across all five dimensions.</p>
+                <p>This assessment generates a personalized report you can use for your Personal Ethics Journal. Be honest—this is for your own understanding, not graded.</p>
+            </div>
+
+            <div class="assessment-section">
+                <form id="assessmentForm">
+                    <!-- BRC Questions -->
+                    <div class="question-group" style="border-left: 4px solid var(--brc-color);">
+                        <h4>BRC: Biological-Regulatory Coherence</h4>
+                        
+                        <div class="question">
+                            <label for="brc1">How many hours did you sleep last night?</label>
+                            <input type="range" id="brc1" min="0" max="12" value="7" step="0.5">
+                            <div class="question-scale">
+                                <span>0 hours</span>
+                                <span id="brc1-value">7 hours</span>
+                                <span>12+ hours</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="brc2">How stressed have you been this past week? (1=not at all, 10=extremely)</label>
+                            <input type="range" id="brc2" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Not stressed</span>
+                                <span id="brc2-value">5</span>
+                                <span>Extremely stressed</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="brc3">When was your last full day off (no work, no school, just rest)?</label>
+                            <input type="range" id="brc3" min="0" max="30" value="7">
+                            <div class="question-scale">
+                                <span>Today</span>
+                                <span id="brc3-value">1 week ago</span>
+                                <span>30+ days ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KIC Questions -->
+                    <div class="question-group" style="border-left: 4px solid var(--kic-color);">
+                        <h4>KIC: Kernel Identity Coherence</h4>
+                        
+                        <div class="question">
+                            <label for="kic1">Do you feel like a different person at work/school than at home? (1=same person, 10=completely different)</label>
+                            <input type="range" id="kic1" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Same person</span>
+                                <span id="kic1-value">5</span>
+                                <span>Totally different</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="kic2">How often do your actions contradict your stated values? (1=never, 10=constantly)</label>
+                            <input type="range" id="kic2" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Never</span>
+                                <span id="kic2-value">5</span>
+                                <span>Constantly</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="kic3">Can you clearly describe your core values in one sentence? (1=crystal clear, 10=no idea)</label>
+                            <input type="range" id="kic3" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Crystal clear</span>
+                                <span id="kic3-value">5</span>
+                                <span>No idea</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CIC Questions -->
+                    <div class="question-group" style="border-left: 4px solid var(--cic-color);">
+                        <h4>CIC: Cognitive-Informational Coherence</h4>
+                        
+                        <div class="question">
+                            <label for="cic1">How easily can you focus on one task for 30+ minutes? (1=very easy, 10=impossible)</label>
+                            <input type="range" id="cic1" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Very easy</span>
+                                <span id="cic1-value">5</span>
+                                <span>Impossible</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="cic2">When making decisions, how often do you feel overwhelmed by information? (1=never, 10=always)</label>
+                            <input type="range" id="cic2" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Never</span>
+                                <span id="cic2-value">5</span>
+                                <span>Always</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="cic3">How many browser tabs or apps do you typically have open while working?</label>
+                            <input type="range" id="cic3" min="1" max="50" value="10">
+                            <div class="question-scale">
+                                <span>1-2</span>
+                                <span id="cic3-value">10</span>
+                                <span>50+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ISC Questions -->
+                    <div class="question-group" style="border-left: 4px solid var(--isc-color);">
+                        <h4>ISC: Institutional-Structural Coherence</h4>
+                        
+                        <div class="question">
+                            <label for="isc1">Do the institutions you're part of (work, school) support or undermine your values? (1=strongly support, 10=actively undermine)</label>
+                            <input type="range" id="isc1" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Support</span>
+                                <span id="isc1-value">5</span>
+                                <span>Undermine</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="isc2">Can you speak truth in your workplace/school without fear? (1=yes, completely, 10=no, it's dangerous)</label>
+                            <input type="range" id="isc2" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Yes, safe</span>
+                                <span id="isc2-value">5</span>
+                                <span>No, dangerous</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="isc3">Are expectations clear and consistent in your main institution? (1=very clear, 10=chaotic and contradictory)</label>
+                            <input type="range" id="isc3" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Very clear</span>
+                                <span id="isc3-value">5</span>
+                                <span>Chaotic</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TNC Questions -->
+                    <div class="question-group" style="border-left: 4px solid var(--tnc-color);">
+                        <h4>TNC: Temporal-Narrative Coherence</h4>
+                        
+                        <div class="question">
+                            <label for="tnc1">How far into the future do you typically plan? (1=years ahead, 10=only today)</label>
+                            <input type="range" id="tnc1" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Years ahead</span>
+                                <span id="tnc1-value">5</span>
+                                <span>Only today</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="tnc2">Do you feel connected to your past self from a year ago? (1=very connected, 10=like a different person)</label>
+                            <input type="range" id="tnc2" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Connected</span>
+                                <span id="tnc2-value">5</span>
+                                <span>Different person</span>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <label for="tnc3">Can you clearly imagine yourself 5 years from now? (1=vivid image, 10=completely blank)</label>
+                            <input type="range" id="tnc3" min="1" max="10" value="5">
+                            <div class="question-scale">
+                                <span>Vivid</span>
+                                <span id="tnc3-value">5</span>
+                                <span>Blank</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin: 40px 0;">
+                        <button type="button" onclick="calculateResults()" class="success" style="font-size: 1.2rem; padding: 20px 40px;">
+                            Generate My Coherence Profile →
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section (hidden until calculated) -->
+            <div id="resultsSection" style="display: none;">
+                <div class="results-container">
+                    <h2 style="text-align: center; color: var(--bg-dark); margin-bottom: 30px;">Your Coherence Profile</h2>
+
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+
+                    <div id="dimensionScores" style="margin: 30px 0;">
+                        <!-- Scores will be inserted here -->
+                    </div>
+
+                    <div class="report-section">
+                        <h4>Your Strongest Dimension</h4>
+                        <div id="strongestDimension"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4>Your Most Vulnerable Dimension</h4>
+                        <div id="weakestDimension"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4>Cascade Risk Assessment</h4>
+                        <div id="cascadeRisk"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4>Personalized Recommendations</h4>
+                        <div id="recommendations"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4>For Your Personal Ethics Journal</h4>
+                        <div id="journalPrompts"></div>
+                    </div>
+
+                    <div style="text-align: center; margin: 40px 0;">
+                        <button onclick="downloadReport()">📥 Download Report (PDF)</button>
+                        <button onclick="copyToClipboard()" class="secondary">📋 Copy to Clipboard</button>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <strong>What This Means:</strong>
+                    This assessment gives you a baseline. Your coherence isn't fixed—it changes based on conditions. You can retake this assessment throughout the semester to track how your coherence capacity evolves as you learn frameworks and tools for maintaining it.
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button onclick="goToPhase(4)">← Previous</button>
+                <button onclick="completeSimulator()" id="completeBtn" style="display: none;">Complete Simulator ✓</button>
             </div>
         </section>
     </div>
@@ -883,7 +1468,9 @@
     <script>
         // Progress tracking
         let currentPhase = 1;
-        const totalPhases = 3;
+        const totalPhases = 5;
+        let selectedDecision = null;
+        let assessmentScores = {};
 
         function updateProgress() {
             const progress = (currentPhase / totalPhases) * 100;
@@ -979,10 +1566,8 @@
                 document.getElementById('node-' + nodeId).classList.remove('healthy');
                 document.getElementById('node-' + nodeId).classList.add('failing');
                 
-                // Show narrative
                 document.getElementById('cascadeNarrative').innerHTML = cascadeNarratives[nodeId];
                 
-                // Cascade to connected nodes with delay
                 if (cascadeRelationships[nodeId]) {
                     cascadeRelationships[nodeId].forEach((connectedNode, index) => {
                         setTimeout(() => {
@@ -990,7 +1575,6 @@
                                 brokenNodes.add(connectedNode);
                                 document.getElementById('node-' + connectedNode).classList.remove('healthy');
                                 document.getElementById('node-' + connectedNode).classList.add('failing');
-                                highlightConnection(nodeId, connectedNode);
                             }
                         }, (index + 1) * 800);
                     });
@@ -1003,12 +1587,6 @@
                 event.preventDefault();
                 breakNode(nodeId);
             }
-        }
-
-        function highlightConnection(from, to) {
-            const fromEl = document.getElementById('node-' + from);
-            const toEl = document.getElementById('node-' + to);
-            // Visual feedback - connections highlighted via animation
         }
 
         function resetCascade() {
@@ -1025,8 +1603,455 @@
             setTimeout(() => breakNode(startNode), 300);
         }
 
-        function completePhasesOneToThree() {
-            alert('Phases 1-3 Complete!\n\nYou\'ve experienced:\n\n✓ How coherence affects ethical thinking\n✓ The five dimensions of ethical capacity\n✓ How breakdown cascades through the system\n\nIn the full version, you would now continue to:\n• Phase 4: Practice SAGE analysis on real scenarios\n• Phase 5: Assess your own coherence baseline\n\nThis demo shows the foundation. The complete simulator includes assessment tools and personalized reports for your Personal Ethics Journal.');
+        // Phase 4: SAGE Practice
+        function checkSeeStep() {
+            document.getElementById('seeFeedback').classList.add('visible');
+            document.getElementById('seeFeedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showAnalyzeFeedback() {
+            document.getElementById('analyzeFeedback').classList.add('visible');
+            document.getElementById('analyzeFeedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showGenerateFeedback() {
+            document.getElementById('generateFeedback').classList.add('visible');
+            document.getElementById('generateFeedback').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function selectDecision(element, decision) {
+            document.querySelectorAll('.decision-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedDecision = decision;
+            document.getElementById('engageSubmit').style.display = 'block';
+        }
+
+        function showEngageConsequences() {
+            const feedback = document.getElementById('engageFeedback');
+            let content = '';
+
+            const consequences = {
+                'keys': {
+                    title: 'You chose: Take Keys + Provide Ride',
+                    immediate: 'Your friend is initially angry. "You don\'t trust me?" But they can\'t drive without keys.',
+                    short: 'They get home safely. Next day, they thank you grudgingly. "I was pretty drunk, actually."',
+                    long: 'Your relationship strengthens—they know you care enough to intervene. They\'re more likely to make better choices in future.',
+                    coherence: '<strong>Coherence Impact:</strong> You restored their TNC (gave them time to think past immediate impulse), protected others\' BRC (no crashes), maintained your own KIC (acted on values).',
+                    rating: 'Excellent choice'
+                },
+                'group': {
+                    title: 'You chose: Group Intervention',
+                    immediate: 'With five friends all saying the same thing, resistance crumbles. "Fine, fine, I\'ll stay."',
+                    short: 'Friend stays at party, crashes on couch. Wakes up grateful. Group solidarity strengthens.',
+                    long: 'Establishes group norm: we look out for each other. Makes future interventions easier.',
+                    coherence: '<strong>Coherence Impact:</strong> ISC improvement (supportive peer structure), collective responsibility rather than individual burden.',
+                    rating: 'Excellent choice'
+                },
+                'police': {
+                    title: 'You chose: Call Police',
+                    immediate: 'Police stop your friend. DUI arrest. Friend is devastated and furious at you.',
+                    short: 'Legal consequences: suspended license, fines, possible jail time, employment impact. Your friendship may end.',
+                    long: 'Prevented potential tragedy (crash, death, injury). But severe personal cost to friend and relationship.',
+                    coherence: '<strong>Coherence Impact:</strong> Protected others but at massive cost to friend\'s ISC (legal system), KIC (arrest trauma), and your relationship.',
+                    rating: 'Prevents harm but very costly'
+                },
+                'nothing': {
+                    title: 'You chose: Do Nothing',
+                    immediate: 'Friend drives home.',
+                    short: 'Two possibilities: (1) They make it home safely, reinforcing "I can handle it." (2) They crash.',
+                    long: 'If crash: devastating consequences, and you carry knowledge you could have prevented it. If no crash: problem continues, future tragedy more likely.',
+                    coherence: '<strong>Coherence Impact:</strong> Failed to intervene when multiple dimensions indicated danger. Maintained your comfort at others\' risk.',
+                    rating: 'Problematic choice'
+                }
+            };
+
+            const result = consequences[selectedDecision];
+
+            content = `
+                <h4>${result.title}</h4>
+                <p><strong>Immediate Consequences:</strong> ${result.immediate}</p>
+                <p><strong>Short-term (days/weeks):</strong> ${result.short}</p>
+                <p><strong>Long-term (months/years):</strong> ${result.long}</p>
+                <p>${result.coherence}</p>
+                <p style="padding: 15px; background: ${selectedDecision === 'keys' || selectedDecision === 'group' ? '#D4EDDA' : selectedDecision === 'police' ? '#FFF3CD' : '#F8D7DA'}; border-radius: 8px; margin-top: 15px;">
+                    <strong>Assessment:</strong> ${result.rating}
+                </p>
+                <p style="margin-top: 20px;"><strong>Key Learning:</strong> The SAGE process helped you systematically analyze a complex situation. In real life, you'd iterate—after Engaging, you'd See new information and cycle through again. Ethical reasoning is ongoing, not one-and-done.</p>
+            `;
+
+            feedback.innerHTML = content;
+            feedback.classList.add('visible');
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Phase 5: Assessment
+        // Set up real-time slider value updates
+        const sliders = document.querySelectorAll('input[type="range"]');
+        sliders.forEach(slider => {
+            const valueSpan = document.getElementById(slider.id + '-value');
+            if (valueSpan) {
+                slider.addEventListener('input', function() {
+                    let displayValue = this.value;
+                    
+                    // Special formatting for specific questions
+                    if (slider.id === 'brc1') {
+                        displayValue = this.value + ' hours';
+                    } else if (slider.id === 'brc3') {
+                        const days = parseInt(this.value);
+                        if (days === 0) displayValue = 'Today';
+                        else if (days === 1) displayValue = 'Yesterday';
+                        else if (days < 7) displayValue = days + ' days ago';
+                        else if (days < 14) displayValue = '1 week ago';
+                        else if (days < 21) displayValue = '2 weeks ago';
+                        else if (days < 28) displayValue = '3 weeks ago';
+                        else displayValue = '30+ days ago';
+                    } else if (slider.id === 'cic3') {
+                        displayValue = this.value + ' tabs';
+                    }
+                    
+                    valueSpan.textContent = displayValue;
+                });
+            }
+        });
+
+        function calculateResults() {
+            // Calculate scores for each dimension (0-100 scale)
+            const scores = {
+                BRC: calculateBRC(),
+                KIC: calculateKIC(),
+                CIC: calculateCIC(),
+                ISC: calculateISC(),
+                TNC: calculateTNC()
+            };
+
+            assessmentScores = scores;
+
+            // Show results section
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            // Display scores
+            displayScores(scores);
+
+            // Create radar chart
+            createRadarChart(scores);
+
+            // Generate personalized report
+            generateReport(scores);
+
+            // Show complete button
+            document.getElementById('completeBtn').style.display = 'block';
+        }
+
+        function calculateBRC() {
+            const sleep = parseFloat(document.getElementById('brc1').value);
+            const stress = parseInt(document.getElementById('brc2').value);
+            const restDays = parseInt(document.getElementById('brc3').value);
+
+            // Sleep: optimal 7-9 hours
+            let sleepScore = 100;
+            if (sleep < 6) sleepScore = sleep * 15;
+            else if (sleep < 7) sleepScore = 60 + (sleep - 6) * 20;
+            else if (sleep <= 9) sleepScore = 100;
+            else sleepScore = 100 - (sleep - 9) * 10;
+
+            // Stress: inverted (1=best, 10=worst)
+            const stressScore = (11 - stress) * 10;
+
+            // Rest days: inverted (0=best, 30=worst)
+            const restScore = Math.max(0, 100 - (restDays * 3));
+
+            return Math.round((sleepScore + stressScore + restScore) / 3);
+        }
+
+        function calculateKIC() {
+            const fragmentation = parseInt(document.getElementById('kic1').value);
+            const contradiction = parseInt(document.getElementById('kic2').value);
+            const clarity = parseInt(document.getElementById('kic3').value);
+
+            // All inverted (lower is better)
+            const score1 = (11 - fragmentation) * 10;
+            const score2 = (11 - contradiction) * 10;
+            const score3 = (11 - clarity) * 10;
+
+            return Math.round((score1 + score2 + score3) / 3);
+        }
+
+        function calculateCIC() {
+            const focus = parseInt(document.getElementById('cic1').value);
+            const overwhelm = parseInt(document.getElementById('cic2').value);
+            const tabs = parseInt(document.getElementById('cic3').value);
+
+            // Focus and overwhelm inverted
+            const score1 = (11 - focus) * 10;
+            const score2 = (11 - overwhelm) * 10;
+            
+            // Tabs: 1-5 optimal, penalize beyond
+            let tabScore = 100;
+            if (tabs <= 5) tabScore = 100;
+            else if (tabs <= 10) tabScore = 90;
+            else if (tabs <= 20) tabScore = 70;
+            else if (tabs <= 30) tabScore = 50;
+            else tabScore = 30;
+
+            return Math.round((score1 + score2 + tabScore) / 3);
+        }
+
+        function calculateISC() {
+            const support = parseInt(document.getElementById('isc1').value);
+            const safety = parseInt(document.getElementById('isc2').value);
+            const clarity = parseInt(document.getElementById('isc3').value);
+
+            // All inverted
+            const score1 = (11 - support) * 10;
+            const score2 = (11 - safety) * 10;
+            const score3 = (11 - clarity) * 10;
+
+            return Math.round((score1 + score2 + score3) / 3);
+        }
+
+        function calculateTNC() {
+            const planning = parseInt(document.getElementById('tnc1').value);
+            const pastConnection = parseInt(document.getElementById('tnc2').value);
+            const futureVision = parseInt(document.getElementById('tnc3').value);
+
+            // All inverted
+            const score1 = (11 - planning) * 10;
+            const score2 = (11 - pastConnection) * 10;
+            const score3 = (11 - futureVision) * 10;
+
+            return Math.round((score1 + score2 + score3) / 3);
+        }
+
+        function displayScores(scores) {
+            const container = document.getElementById('dimensionScores');
+            const colors = {
+                BRC: 'var(--brc-color)',
+                KIC: 'var(--kic-color)',
+                CIC: 'var(--cic-color)',
+                ISC: 'var(--isc-color)',
+                TNC: 'var(--tnc-color)'
+            };
+
+            let html = '';
+            for (let dim in scores) {
+                html += `
+                    <div class="dimension-score">
+                        <div>
+                            <strong style="color: ${colors[dim]};">${dim}</strong>
+                            <span style="font-size: 0.9rem; color: #6C757D; margin-left: 10px;">
+                                ${getDimensionName(dim)}
+                            </span>
+                        </div>
+                        <div class="score" style="color: ${colors[dim]};">${scores[dim]}/100</div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function getDimensionName(abbrev) {
+            const names = {
+                BRC: 'Biological-Regulatory',
+                KIC: 'Kernel Identity',
+                CIC: 'Cognitive-Informational',
+                ISC: 'Institutional-Structural',
+                TNC: 'Temporal-Narrative'
+            };
+            return names[abbrev];
+        }
+
+        function createRadarChart(scores) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['BRC\nBiological', 'KIC\nIdentity', 'CIC\nCognitive', 'ISC\nInstitutional', 'TNC\nTemporal'],
+                    datasets: [{
+                        label: 'Your Coherence Profile',
+                        data: [scores.BRC, scores.KIC, scores.CIC, scores.ISC, scores.TNC],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 78, 137, 0.2)',
+                        borderColor: 'rgb(0, 78, 137)',
+                        pointBackgroundColor: [
+                            'var(--brc-color)',
+                            'var(--kic-color)',
+                            'var(--cic-color)',
+                            'var(--isc-color)',
+                            'var(--tnc-color)'
+                        ],
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(0, 78, 137)',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateReport(scores) {
+            // Find strongest and weakest
+            let strongest = null;
+            let weakest = null;
+            let highestScore = -1;
+            let lowestScore = 101;
+
+            for (let dim in scores) {
+                if (scores[dim] > highestScore) {
+                    highestScore = scores[dim];
+                    strongest = dim;
+                }
+                if (scores[dim] < lowestScore) {
+                    lowestScore = scores[dim];
+                    weakest = dim;
+                }
+            }
+
+            // Strongest dimension
+            document.getElementById('strongestDimension').innerHTML = `
+                <p><strong>${strongest}: ${getDimensionName(strongest)} - ${highestScore}/100</strong></p>
+                <p>${getStrengthDescription(strongest, highestScore)}</p>
+            `;
+
+            // Weakest dimension
+            document.getElementById('weakestDimension').innerHTML = `
+                <p><strong>${weakest}: ${getDimensionName(weakest)} - ${lowestScore}/100</strong></p>
+                <p>${getWeaknessDescription(weakest, lowestScore)}</p>
+            `;
+
+            // Cascade risk
+            const avgScore = Object.values(scores).reduce((a, b) => a + b, 0) / 5;
+            document.getElementById('cascadeRisk').innerHTML = getCascadeRisk(scores, weakest, lowestScore);
+
+            // Recommendations
+            document.getElementById('recommendations').innerHTML = getRecommendations(scores, strongest, weakest);
+
+            // Journal prompts
+            document.getElementById('journalPrompts').innerHTML = getJournalPrompts(scores, strongest, weakest);
+        }
+
+        function getStrengthDescription(dim, score) {
+            const descriptions = {
+                BRC: 'You have strong biological-regulatory capacity. Your stress levels are manageable, you\'re getting adequate rest, and your body supports your ethical reasoning. This is a significant asset—protect it.',
+                KIC: 'You maintain strong identity coherence across contexts. You know who you are and what you value. This stability allows you to act consistently on your principles even under pressure.',
+                CIC: 'You have excellent cognitive-informational capacity. You can focus, manage information flow, and avoid overwhelm. In an information-saturated age, this is powerful.',
+                ISC: 'The institutions you\'re part of are supporting your agency rather than extracting it. This is rare and valuable—it means your coherence is being scaffolded, not undermined.',
+                TNC: 'You maintain strong temporal-narrative coherence. You can project into the future, honor past commitments, and integrate your life into a meaningful whole. This enables long-term ethical projects.'
+            };
+            return descriptions[dim];
+        }
+
+        function getWeaknessDescription(dim, score) {
+            const descriptions = {
+                BRC: 'You\'re experiencing significant stress and biological strain. This isn\'t a personal failing—it\'s a coherence constraint. When BRC is low, all other dimensions become harder to maintain. Priority: restore sleep, reduce stress load, protect physical capacity.',
+                KIC: 'Your identity is fragmenting across contexts. This makes ethical consistency difficult—not because you lack values, but because those values don\'t connect to a stable sense of self. Work on integration: where are you the same person? Where are you performing different roles?',
+                CIC: 'You\'re experiencing cognitive overload and information chaos. This makes nuanced ethical reasoning nearly impossible. Priority: reduce information sources, create focus time, establish boundaries on cognitive demands.',
+                ISC: 'The institutions you\'re embedded in are undermining your coherence. This is systemic, not personal. You can\'t "willpower" your way through institutional extraction. Either change the institution or exit it—individual resilience won\'t be enough long-term.',
+                TNC: 'Your planning horizon has collapsed. You\'re living in an extended present, which makes long-term ethical projects and commitment maintenance very difficult. This is often caused by precarity or chronic stress. Restoring TNC requires stabilizing other dimensions first.'
+            };
+            return descriptions[dim];
+        }
+
+        function getCascadeRisk(scores, weakest, lowestScore) {
+            if (lowestScore < 40) {
+                return `<p><strong>High cascade risk.</strong> Your ${weakest} score is critically low (${lowestScore}/100). When one dimension drops this far, it typically triggers failures in other dimensions. You\'re likely already experiencing this—check if other areas are degrading too.</p><p>Intervention is urgent. Focus on ${weakest} first, but be aware that you may need multi-dimensional support.</p>`;
+            } else if (lowestScore < 60) {
+                return `<p><strong>Moderate cascade risk.</strong> Your ${weakest} is vulnerable (${lowestScore}/100). While not critical yet, this dimension could trigger others if it degrades further. Monitor this carefully.</p><p>Preventive intervention now is easier than crisis management later.</p>`;
+            } else {
+                return `<p><strong>Low cascade risk.</strong> All your dimensions are relatively stable. This doesn't mean problems can't emerge, but you have buffer capacity. Use this stability to build additional resilience.</p>`;
+            }
+        }
+
+        function getRecommendations(scores, strongest, weakest) {
+            let recs = '';
+            
+            if (weakest === 'BRC') {
+                recs += '<div class="recommendation"><strong>Priority 1: Address sleep and stress</strong><br>This isn\'t optional luxury—it\'s the foundation of all other dimensions. Even 30 minutes more sleep makes measurable difference.</div>';
+            } else if (weakest === 'KIC') {
+                recs += '<div class="recommendation"><strong>Priority 1: Identity integration work</strong><br>Where do your roles conflict? Can you reduce compartmentalization? Consider: what values are non-negotiable across all contexts?</div>';
+            } else if (weakest === 'CIC') {
+                recs += '<div class="recommendation"><strong>Priority 1: Information diet</strong><br>Reduce sources, create boundaries, protect focus time. Your cognitive bandwidth is limited—treat it as precious resource.</div>';
+            } else if (weakest === 'ISC') {
+                recs += '<div class="recommendation"><strong>Priority 1: Institutional assessment</strong><br>Can this institution be changed? If not, can you exit? Staying in extractive systems degrades all dimensions over time.</div>';
+            } else if (weakest === 'TNC') {
+                recs += '<div class="recommendation"><strong>Priority 1: Stabilize present first</strong><br>TNC restoration usually requires addressing other dimensions first. Once BRC and ISC stabilize, temporal thinking often returns naturally.</div>';
+            }
+
+            recs += `<div class="recommendation"><strong>Leverage your strength: ${strongest}</strong><br>Your strong ${getDimensionName(strongest)} can help stabilize other dimensions. Use this as anchor point.</div>`;
+
+            recs += '<div class="recommendation"><strong>Course connection:</strong><br>The tools and frameworks you learn this semester will help you maintain and restore coherence. SAGE model, case studies, and institutional analysis all provide practical methods.</div>';
+
+            return recs;
+        }
+
+        function getJournalPrompts(scores, strongest, weakest) {
+            return `
+                <p>Use these prompts for your Week 1 Personal Ethics Journal entries:</p>
+                <div class="recommendation">
+                    <strong>Prompt 1: Coherence Inventory</strong><br>
+                    Reflect on a time when you felt fully coherent (high across dimensions) vs. a time when coherence collapsed. What conditions created each state? How did your ethical thinking differ?
+                </div>
+                <div class="recommendation">
+                    <strong>Prompt 2: Your Baseline</strong><br>
+                    Your strongest dimension is ${strongest} (${scores[strongest]}/100). Your most vulnerable is ${weakest} (${scores[weakest]}/100). What surprises you about these results? What do they explain about recent ethical challenges?
+                </div>
+                <div class="recommendation">
+                    <strong>Prompt 3: Looking Forward</strong><br>
+                    What would it take to improve your ${weakest} score by even 10 points? What specific changes would help? What obstacles prevent those changes?
+                </div>
+            `;
+        }
+
+        function downloadReport() {
+            alert('In full version: This would generate a PDF report of your coherence profile that you can save and review throughout the semester.\n\nFor now, use the "Copy to Clipboard" button to save your results as text.');
+        }
+
+        function copyToClipboard() {
+            const scores = assessmentScores;
+            let text = '=== MY COHERENCE PROFILE ===\n\n';
+            text += 'SCORES:\n';
+            for (let dim in scores) {
+                text += `${dim} (${getDimensionName(dim)}): ${scores[dim]}/100\n`;
+            }
+            text += '\n';
+            text += document.getElementById('strongestDimension').innerText + '\n\n';
+            text += document.getElementById('weakestDimension').innerText + '\n\n';
+            text += document.getElementById('recommendations').innerText + '\n\n';
+            text += document.getElementById('journalPrompts').innerText;
+
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✓ Your coherence profile has been copied to clipboard!\n\nYou can paste it into your Personal Ethics Journal or save it for reference.');
+            });
+        }
+
+        function completeSimulator() {
+            alert('🎉 Congratulations!\n\nYou\'ve completed The Coherence Simulator.\n\nYou\'ve learned:\n✓ How coherence affects ethical reasoning\n✓ The five dimensions of ethical capacity\n✓ How breakdown cascades through systems\n✓ The SAGE model for systematic analysis\n✓ Your personal coherence baseline\n\nUse your coherence profile for your Week 1 Personal Ethics Journal entries.\n\nThroughout the semester, you\'ll:\n• Apply SAGE to case studies (Boisjoly, Maynard, Mandela, Maathai)\n• Learn traditional ethical frameworks through coherence lens\n• Develop tools for maintaining your ethical agency\n• Design interventions for institutional coherence\n\nWelcome to Ethics for the Information Age.');
         }
 
         // Initialize
